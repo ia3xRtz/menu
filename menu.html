@@ -7,19 +7,23 @@ local htmlContent = [[
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: Arial, sans-serif;
-            background: rgba(20, 20, 25, 0.95);
+            background: transparent;
             color: white;
             overflow: hidden;
+            margin: 0;
+            padding: 0;
         }
         .menu {
             width: 350px;
             height: 500px;
-            background: linear-gradient(145deg, rgba(30, 30, 35, 0.95), rgba(25, 25, 30, 0.95));
+            background: rgba(25, 25, 30, 0.98);
             border: 2px solid #ff1493;
             border-radius: 10px;
-            position: absolute;
-            top: 50px;
-            left: 50px;
+            position: fixed;
+            top: 100px;
+            left: 100px;
+            z-index: 9999;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
         }
         .header {
             background: linear-gradient(90deg, #ff1493, #da1884);
@@ -288,15 +292,26 @@ print("3. ارفعه على موقع أو استخدم مسار محلي")
 print("4. غير الرابط في الكود")
 print("=============================")
 
--- ضع رابطك هنا
-local menuURL = "https://your-link-here.com/menu.html"
+-- رابطك الجاهز
+local menuURL = "https://raw.githubusercontent.com/ia3xRtz/menu/refs/heads/main/menu.html"
 
 -- إنشاء DUI
 local DuiHandle = MachoCreateDui(menuURL)
 MachoShowDui(DuiHandle)
 
-print("Menu URL: " .. menuURL)
-print("إذا المنيو ما ظهر، تأكد من الرابط صحيح!")
+print("Menu loaded from: " .. menuURL)
+print("المنيو يجب أن يشتغل الآن!")
+
+-- إضافة مفتاح لإظهار/إخفاء المنيو (اختياري)
+MachoOnKeyDown(function(key)
+    if key == 0x2D then -- INSERT key
+        MachoShowDui(DuiHandle)
+        print("Menu shown")
+    elseif key == 0x2E then -- DELETE key  
+        MachoHideDui(DuiHandle)
+        print("Menu hidden")
+    end
+end)
 
 -- للتحكم في المنيو
 local function sendMenuMessage(message)
